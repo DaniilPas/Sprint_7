@@ -30,11 +30,10 @@ public class OrderCreationTest {
         }
     }
 
-    @Step("Отменить заказ")
+    @Step("Отменить заказ (track в query — обход расхождения документации и стенда)")
     private void cancelOrder(Integer track) {
         given()
-                .header("Content-type", "application/json")
-                .body("{\"track\":" + track + "}")
+                .queryParam("track", track)
                 .when()
                 .put("/api/v1/orders/cancel")
                 .then()
